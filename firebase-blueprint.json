@@ -1,0 +1,144 @@
+{
+  "entities": {
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Hồ sơ giáo viên lưu cấu hình vòng quay và siêu dữ liệu danh sách mà không cần đăng nhập.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "description": "Mã định danh hồ sơ giáo viên duy nhất.",
+          "minLength": 6,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Tên hiển thị của giáo viên hoặc lớp học.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "totalItems": {
+          "type": "integer",
+          "description": "Tổng số tên trong danh sách."
+        },
+        "chunkCount": {
+          "type": "integer",
+          "description": "Số lượng chunk dữ liệu danh sách."
+        },
+        "listVersion": {
+          "type": "integer",
+          "description": "Phiên bản đồng bộ danh sách để đọc đúng số chunk."
+        },
+        "roundCounter": {
+          "type": "integer",
+          "description": "Tổng số lượt đã quay."
+        },
+        "settings": {
+          "type": "object",
+          "description": "Cài đặt vòng quay của giáo viên."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm tạo hồ sơ trên máy chủ."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm cập nhật gần nhất trên máy chủ."
+        }
+      },
+      "required": [
+        "teacherId",
+        "displayName",
+        "totalItems",
+        "chunkCount",
+        "listVersion",
+        "roundCounter",
+        "settings",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ListChunk": {
+      "title": "ListChunk",
+      "description": "Phân đoạn danh sách học sinh (tối đa 500 phần tử mỗi chunk) hỗ trợ lưu trữ không giới hạn.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chunkIndex": {
+          "type": "integer",
+          "description": "Chỉ số thứ tự của chunk."
+        },
+        "listVersion": {
+          "type": "integer",
+          "description": "Phiên bản danh sách khớp với hồ sơ giáo viên."
+        },
+        "items": {
+          "type": "array",
+          "description": "Mảng các mục tên học sinh (tối đa 500 mục)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["teacherId", "chunkIndex", "listVersion", "items", "updatedAt"]
+    },
+    "SpinHistoryEntry": {
+      "title": "SpinHistoryEntry",
+      "description": "Kết quả một lượt quay của hồ sơ giáo viên.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "entryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roundNumber": {
+          "type": "integer"
+        },
+        "winners": {
+          "type": "array",
+          "description": "Danh sách tên được chọn trong lượt quay."
+        },
+        "modeLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "timestamp": {
+          "type": "integer"
+        }
+      },
+      "required": ["teacherId", "entryId", "roundNumber", "winners", "modeLabel", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherProfile" },
+      "description": "Hồ sơ giáo viên và cấu hình vòng quay."
+    },
+    "/teachers/{teacherId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/ListChunk" },
+      "description": "Các phân đoạn danh sách học sinh của hồ sơ giáo viên."
+    },
+    "/teachers/{teacherId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/SpinHistoryEntry" },
+      "description": "Lịch sử các lượt quay của hồ sơ giáo viên."
+    }
+  }
+}

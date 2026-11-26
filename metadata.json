@@ -1,0 +1,6 @@
+{
+  "name": "Vòng Quay Gọi Tên – Lucky Name Wheel",
+  "description": "Ứng dụng vòng quay ngẫu nhiên giáo dục tương tác dành cho giáo viên: nhập danh sách trực tiếp, Word (.docx), Excel (.xlsx/.xls), quay gọi tên, chia nhóm và lưu lịch sử.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
